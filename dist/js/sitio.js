@@ -1,4 +1,4 @@
-/** Mapa do site: os 6 BIs, na ordem de navegação. */
+/** Mapa do site: os 6 BIs, na ordem de navegação, e os sistemas (ADR-019). */
 
 (function (Aurora) {
 'use strict';
@@ -36,5 +36,15 @@ const PAGINAS = [
   },
 ];
 
-Aurora.sitio = { PAGINAS };
+// Sistemas: projetos completos (não são BIs), com página própria de demonstração.
+const PROJETOS = [
+  {
+    id: 'tms', arquivo: 'tms_mark_solution.html', titulo: 'TMS Mark Solution', curto: 'TMS',
+    pergunta: 'Como programar, executar e custear coletas e transferências num só lugar?',
+    resumo: 'Sistema web de gestão de transporte: coletas, malha, line-haul, tarifário, importação em massa e indicadores. Demonstração interativa na rede da Aurora Log.',
+    destaques: 'FastAPI · PostgreSQL · 255 testes · 35 ADRs',
+  },
+];
+
+Aurora.sitio = { PAGINAS, PROJETOS };
 })(globalThis.Aurora = globalThis.Aurora || {});

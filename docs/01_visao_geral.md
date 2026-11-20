@@ -11,7 +11,7 @@ O autor é patrocinador, usuário e validador. Não há dono de fonte, porque n�
 
 ## Área e classificação
 - Área: Operacional. Subárea principal: nível de serviço e torre de controle, com armazenagem e transporte.
-- Tipo: BI em HTML (site único com página inicial e 6 BIs).
+- Tipo: BI em HTML (site único com página inicial e 6 BIs), mais a página do sistema TMS Mark Solution (ADR-019).
 - Criticidade: baixa (uso pessoal, dados fictícios).
 
 ## Decisão apoiada

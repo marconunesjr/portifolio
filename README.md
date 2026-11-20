@@ -1,6 +1,6 @@
 # Portfólio de BIs de Logística
 
-Site estático com seis BIs operacionais de logística da **Aurora Log**, uma transportadora de encomendas fictícia. Todos os dados são sintéticos, gerados por script com semente fixa.
+Site estático com seis BIs operacionais de logística da **Aurora Log**, uma transportadora de encomendas fictícia, e a demonstração interativa do **TMS Mark Solution**, um sistema de gestão de transporte. Todos os dados são sintéticos, gerados por script com semente fixa.
 
 ## BIs
 | BI | Pergunta que responde | KPIs |
@@ -12,10 +12,15 @@ Site estático com seis BIs operacionais de logística da **Aurora Log**, uma tr
 | SLA de Coletas | Estamos coletando dentro do prazo? | K20 a K23 |
 | Contencioso e Indenizações | Quanto estamos perdendo com processos e indenizações, e por quê? | K24 a K30 |
 
+## Sistema
+| Projeto | Pergunta que responde | O que mostra |
+|---|---|---|
+| TMS Mark Solution (`paginas/tms_mark_solution.html`) | Como programar, executar e custear coletas e transferências num só lugar? | Case (problema, solução, arquitetura) e uma demonstração que roda no navegador sobre a rede da Aurora Log: dashboard com filtros e 3 gráficos, consultas de coletas e line-haul, inclusão de line-haul com as regras do sistema, importação em massa tudo ou nada e perfis de acesso. O código do sistema (FastAPI e PostgreSQL) fica em repositório privado. |
+
 Cada BI tem filtros de período, unidade, UF/regional e cliente; o KPI principal mostra meta, comparação com o período anterior e semáforo. Fórmulas em `docs/07_metricas_e_regras.md`.
 
 ## Situação
-v0.2.0: 7 páginas (inicial + 6 BIs) e 30 KPIs, publicadas em https://marconunesjr.github.io/portifolio/. O BI 6 (Contencioso e Indenizações) entrou nesta versão.
+v0.3.0: 8 páginas (inicial + 6 BIs + TMS Mark Solution) e 30 KPIs, publicadas em https://marconunesjr.github.io/portifolio/. A página do TMS entrou nesta versão (ADR-019).
 
 ## Requisitos
 - Python 3.12 ou mais novo
@@ -38,7 +43,7 @@ Para ver o site, basta abrir `dist/index.html` (ou `src/index.html`) com duplo c
 
 ## Como testar
 ```
-python -m pytest                  # calendário, qualidade dos dados, reprodutibilidade, anonimização e fumaça das 7 páginas
+python -m pytest                  # calendário, qualidade dos dados, reprodutibilidade, anonimização e fumaça das 8 páginas
 node --test tests/                # um teste por KPI, com casos de borda
 ruff check .                      # qualidade do código Python
 ```

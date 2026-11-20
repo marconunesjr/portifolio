@@ -1,0 +1,174 @@
+/* TMS Mark Solution — página de sistema do portfólio (ADR-019).
+   Só tokens de estilo.css; classes com prefixo tms- para não colidir com as dos BIs. */
+
+.tms { display: grid; gap: 0; }
+.tms h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.02em; margin: 6px 0 10px; text-wrap: balance; }
+.tms h3 { margin: 0; }
+.tms-intro, .tms-lead { color: var(--texto-2); max-width: 68ch; margin: 0; }
+.tms-lead { font-size: 16px; margin: 6px 0 12px; }
+
+/* ---------- abertura ---------- */
+.tms-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 28px 0 20px; }
+.tms-hero h1 { font-size: clamp(30px, 5vw, 50px); letter-spacing: -0.03em; margin: 8px 0 6px; }
+.tms-hero h1 span { color: var(--destaque); }
+.tms-acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.tms-btn { font: 600 14px/1 var(--fonte); border-radius: 10px; padding: 10px 14px; border: 1px solid var(--borda-forte);
+  background: var(--superficie); color: var(--texto); cursor: pointer; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.tms-btn:hover { border-color: var(--destaque); }
+.tms-btn.tms-principal { background: var(--destaque); border-color: var(--destaque); color: var(--superficie); }
+.tms-btn.tms-pequeno { padding: 7px 11px; font-size: 13px; }
+.tms-btn:focus-visible, .tms select:focus-visible, .tms input:focus-visible, .tms textarea:focus-visible, #tms-menu button:focus-visible {
+  outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+.tms-trajeto { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px; }
+.tms-trajeto-cab { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.tms-trajeto-cab strong { font-size: 17px; }
+.tms-linha-rota { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0 6px; }
+.tms-linha-rota::before { content: ""; position: absolute; left: 8%; right: 8%; top: 9px; border-top: 2px dashed var(--borda-forte); }
+.tms-ponto { position: relative; display: grid; gap: 2px; justify-items: center; text-align: center; }
+.tms-bola { width: 18px; height: 18px; border-radius: 50%; background: var(--superficie); border: 3px solid var(--destaque); }
+.tms-meio .tms-bola { border-color: var(--texto-mudo); }
+.tms-ponto b { font-size: 16px; margin-top: 6px; }
+.tms-ponto small { color: var(--texto-mudo); font-size: 12px; }
+.tms-trajeto-rodape { display: flex; gap: 14px; flex-wrap: wrap; color: var(--texto-mudo); font-size: 13px; border-top: 1px solid var(--borda); padding-top: 10px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+
+.tms-numeros { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; padding: 8px 0 28px; }
+.tms-numeros div { border-top: 2px solid var(--texto); padding-top: 10px; }
+.tms-numeros b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tms-numeros span { color: var(--texto-mudo); font-size: 13px; }
+
+/* ---------- problema e solução ---------- */
+.tms-secao { padding: 32px 0; border-top: 1px solid var(--borda); }
+.tms-dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 36px; }
+.tms-problemas { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+.tms-problemas li { padding-left: 12px; border-left: 3px solid var(--critico); }
+.tms-modulos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.tms-modulos div { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
+.tms-modulos h3 { font-size: 15px; margin-bottom: 4px; }
+.tms-modulos p { margin: 0; color: var(--texto-mudo); font-size: 14px; }
+
+/* ---------- demonstração ---------- */
+.tms-demo-cab { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.tms-perfil { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--texto-mudo); }
+.tms-perfil select { width: auto; }
+.tms-app { margin-top: 16px; border: 1px solid var(--borda-forte); border-radius: var(--raio); overflow: hidden; background: var(--plano);
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 620px; }
+#tms-menu { background: var(--superficie); border-right: 1px solid var(--borda); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
+.tms-marca { display: flex; align-items: center; gap: 8px; font-weight: 700; padding: 0 8px 12px; }
+.tms-simbolo { width: 26px; height: 26px; border-radius: 7px; background: var(--destaque); color: var(--superficie); display: grid; place-items: center; font-size: 13px; }
+.tms-grupo { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-mudo); margin: 12px 8px 4px; }
+#tms-menu button { font: inherit; font-size: 14px; color: var(--texto); background: none; border: 0; cursor: pointer; text-align: left;
+  padding: 8px 10px; border-radius: 8px; display: flex; justify-content: space-between; gap: 6px; }
+#tms-menu button:hover { background: var(--superficie-2); }
+#tms-menu button[aria-current="page"] { background: var(--destaque-suave); color: var(--destaque); font-weight: 600; }
+.tms-cadeado { font-size: 11px; color: var(--texto-mudo); }
+.tms-tela { padding: 16px; min-width: 0; }
+.tms-tela-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.tms-tela-cab h3 { font-size: 19px; }
+.tms-cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 14px; margin-bottom: 12px; min-width: 0; }
+.tms-filtros { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px 12px; align-items: end; }
+.tms-campo { display: grid; gap: 4px; min-width: 0; }
+.tms-campo label { font-size: 12px; color: var(--texto-mudo); font-weight: 600; }
+.tms-campo.tms-obrigatorio label::after { content: " *"; color: var(--critico-texto); }
+.tms input, .tms select, .tms textarea { font: inherit; font-size: 14px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda-forte);
+  border-radius: 8px; padding: 8px 9px; width: 100%; min-width: 0; }
+.tms textarea { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; min-height: 150px; resize: vertical; }
+.tms-campo.tms-erro input, .tms-campo.tms-erro select { border-color: var(--critico); }
+.tms-ajuda { font-size: 12px; color: var(--texto-mudo); }
+.tms-msg { border: 1px solid var(--borda); border-left: 4px solid var(--texto-mudo); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: var(--superficie); font-size: 14px; }
+.tms-msg.tms-erro-msg { border-left-color: var(--critico); color: var(--critico-texto); background: var(--critico-fundo); }
+.tms-msg.tms-ok-msg { border-left-color: var(--ok); color: var(--ok-texto); background: var(--ok-fundo); }
+.tms-msg.tms-aviso-msg { border-left-color: var(--alerta); color: var(--alerta-texto); background: var(--alerta-fundo); }
+.tms-barra { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+.tms-indicadores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tms-indicador { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.tms-indicador.tms-principal-kpi { border-top: 3px solid var(--destaque); }
+.tms-indicador .tms-r { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--texto-mudo); }
+.tms-indicador .tms-v { font-size: clamp(18px, 4.6vw, 25px); font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tms-indicador .tms-d { font-size: 12px; color: var(--texto-mudo); font-variant-numeric: tabular-nums; }
+
+.tms-graficos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tms-grafico { position: relative; min-width: 0; margin-bottom: 0; }
+.tms-grafico h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--texto-mudo); }
+.tms-legenda { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--texto-mudo); margin-bottom: 4px; }
+.tms-legenda span { display: inline-flex; gap: 6px; align-items: center; }
+.tms-amostra { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.tms-amostra.s1 { background: var(--serie-1); } .tms-amostra.s2 { background: var(--serie-2); }
+.tms-amostra.s3 { background: var(--serie-3); } .tms-amostra.s4 { background: var(--serie-4); }
+svg.tms-g { width: 100%; height: auto; max-height: 300px; display: block; overflow: visible; }
+svg.tms-g text { font-family: var(--fonte); }
+.tms-g .eixo { font-size: 10px; fill: var(--texto-mudo); }
+.tms-g .rot { font-size: 11px; fill: var(--texto); }
+.tms-g .val { font-size: 10px; font-weight: 600; fill: var(--texto); }
+.tms-g .grade { stroke: var(--grade); }
+.tms-g .base { stroke: var(--eixo); }
+.tms-g .con { stroke: var(--texto-mudo); stroke-dasharray: 3 3; }
+.tms-g .linha { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tms-g .linha.s1, .tms-g .marca.s1 { stroke: var(--serie-1); } .tms-g .linha.s2, .tms-g .marca.s2 { stroke: var(--serie-2); }
+.tms-g .marca { fill: var(--superficie); stroke-width: 2; }
+.tms-g .b1 { fill: var(--serie-1); } .tms-g .b3 { fill: var(--serie-3); } .tms-g .b4 { fill: var(--serie-4); } .tms-g .bt { fill: var(--neutro); }
+.tms-g .alvo { fill: transparent; cursor: crosshair; }
+.tms-dica { position: absolute; z-index: 5; pointer-events: none; background: var(--superficie); border: 1px solid var(--borda-forte); border-radius: 8px;
+  padding: 7px 9px; font-size: 12px; color: var(--texto-mudo); min-width: 140px; box-shadow: var(--sombra); }
+.tms-dica b { color: var(--texto); display: block; }
+
+.tms-tabela { overflow-x: auto; border: 1px solid var(--borda); border-radius: 10px; }
+.tms-tabela table { border-collapse: collapse; width: 100%; background: var(--superficie); font-size: 13px; }
+.tms-tabela th, .tms-tabela td { padding: 8px 10px; border-bottom: 1px solid var(--borda); text-align: left; white-space: nowrap; }
+.tms-tabela th { font-size: 12px; color: var(--texto-mudo); font-weight: 600; }
+.tms-tabela td.n, .tms-tabela th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tms-tabela tr.tms-novo td { background: var(--destaque-suave); }
+.tms-tabela td.tms-quebra { white-space: normal; min-width: 260px; }
+.tms-resumo { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+.tms-vazio { padding: 22px; text-align: center; color: var(--texto-mudo); }
+.tms-pilula { display: inline-flex; align-items: center; gap: 6px; border: 1px solid currentColor; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.tms-ok { color: var(--ok-texto); } .tms-alerta { color: var(--alerta-texto); } .tms-critico { color: var(--critico-texto); }
+.tms-neutra { color: var(--texto-mudo); } .tms-acc { color: var(--destaque); }
+.tms-form-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tms-pontos-rota { margin: 12px 0 0; background: var(--superficie-2); }
+.tms-trecho { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--texto-mudo); margin-top: 6px; }
+.tms-trecho b { color: var(--texto); }
+.tms-bloqueio { text-align: center; padding: 40px 16px; color: var(--texto-mudo); }
+.tms-bloqueio strong { display: block; color: var(--texto); font-size: 17px; margin-bottom: 6px; }
+.tms-toast { position: fixed; right: 16px; bottom: 16px; z-index: 30; background: var(--texto); color: var(--superficie); padding: 10px 14px; border-radius: 8px;
+  font-size: 14px; max-width: min(420px, calc(100vw - 32px)); }
+
+/* ---------- construção ---------- */
+.tms-camadas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 18px; border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; }
+.tms-camadas div { padding: 14px; background: var(--superficie); border-right: 1px solid var(--borda); min-width: 0; }
+.tms-camadas div:last-child { border-right: 0; }
+.tms-camadas b { display: block; font-size: 15px; }
+.tms-camadas code { font-size: 12px; color: var(--destaque); }
+.tms-camadas p { margin: 6px 0 0; font-size: 13px; color: var(--texto-mudo); }
+.tms-praticas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.tms-praticas div { padding: 12px 0; border-top: 1px solid var(--borda); }
+.tms-praticas b { display: block; margin-bottom: 4px; }
+.tms-praticas p { margin: 0; color: var(--texto-mudo); font-size: 14px; }
+.tms-stack { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.tms-stack span { border: 1px solid var(--borda-forte); border-radius: 999px; padding: 4px 11px; font-size: 13px; background: var(--superficie); }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 980px) {
+  .tms-hero, .tms-dupla { grid-template-columns: minmax(0, 1fr); }
+  .tms-numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tms-graficos { grid-template-columns: minmax(0, 1fr); }
+  .tms-indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tms-camadas { grid-template-columns: minmax(0, 1fr); }
+  .tms-camadas div { border-right: 0; border-bottom: 1px solid var(--borda); }
+  .tms-camadas div:last-child { border-bottom: 0; }
+  .tms-praticas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tms-app { grid-template-columns: minmax(0, 1fr); }
+  #tms-menu { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--borda); padding: 8px; }
+  .tms-marca, .tms-grupo { display: none; }
+  #tms-menu button { white-space: nowrap; }
+  .tms-form-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tms-modulos, .tms-praticas { grid-template-columns: minmax(0, 1fr); }
+  .tms-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tms-tela { padding: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #tms-menu button, .tms-btn { transition: background-color 0.15s, border-color 0.15s; }
+}

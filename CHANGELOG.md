@@ -2,6 +2,13 @@
 
 Formato baseado em versionamento semântico.
 
+## [0.3.0] — 20/11/2026
+### Adicionado
+- Página do sistema **TMS Mark Solution** (`paginas/tms_mark_solution.html`): case com problema, solução, números e arquitetura, e uma demonstração interativa sobre a rede da Aurora Log (dashboard com filtros, 8 indicadores e 3 gráficos; consultas de coletas e line-haul; inclusão de line-haul com as regras do sistema; importação em massa tudo ou nada; perfis de acesso). Script clássico `js/paginas/tms.js` e estilo próprio `css/tms.css`, só com os tokens do site.
+- Item "TMS" na navegação de todas as páginas e cartão "Sistema completo" na página inicial (`sitio.PROJETOS`).
+- Testes de fumaça da página do TMS (`tests/test_fumaca_tms.py`).
+- ADR-019 em `docs/decisoes.md`.
+
 ## [0.2.0] — 09/11/2026
 ### Adicionado
 - BI 6 Contencioso e Indenizações (`paginas/bi6_contencioso.html`): litigiosidade, estoque de processos, taxa de êxito (meta 97%), valor pago, provisão de risco provável, tempo até o encerramento e acordos (K24 a K30), com os 4 filtros.

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TMS Mark Solution · Aurora Log</title>
+  <meta name="description" content="TMS Mark Solution: sistema web de gestão de transporte (coletas, malha, line-haul, tarifário e indicadores) com demonstração interativa sobre a rede fictícia da Aurora Log. Dados fictícios.">
+  <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <link rel="stylesheet" href="../css/tms.css">
+  <script>try { var t = localStorage.getItem('aurora-tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script src="../js/calendario.js" defer></script>
+  <script src="../js/formato.js" defer></script>
+  <script src="../js/kpis.js" defer></script>
+  <script src="../js/dados.js" defer></script>
+  <script src="../js/sitio.js" defer></script>
+  <script src="../js/tema.js" defer></script>
+  <script src="../js/componentes.js" defer></script>
+  <script src="../js/paginas/tms.js" defer></script>
+</head>
+<body>
+  <header class="topo" id="topo"></header>
+  <main class="conteudo tms">
+    <section class="tms-hero">
+      <div>
+        <span class="kicker">Sistema · Gestão de transporte</span>
+        <h1>TMS <span>Mark Solution</span></h1>
+        <p class="pergunta">Como programar, executar e custear coletas e transferências num só lugar?</p>
+        <p class="tms-lead">Um sistema web de gestão de transporte para pequenas transportadoras: coletas, malha de rotas, line-haul, tarifário e indicadores, com regras de negócio documentadas e testadas. Abaixo, uma demonstração que roda no navegador sobre a rede fictícia da Aurora Log.</p>
+        <div class="metadados">
+          <span class="etiqueta">Data de referência: <strong data-referencia>31/10/2026</strong></span>
+          <span class="etiqueta etiqueta-aviso">Dados fictícios</span>
+        </div>
+        <div class="tms-acoes">
+          <a class="tms-btn tms-principal" href="#demo">Testar a demonstração</a>
+          <a class="tms-btn" href="#construcao">Ver como foi construído</a>
+        </div>
+      </div>
+      <aside class="tms-trajeto" aria-label="Exemplo de line-haul programado pela malha">
+        <div class="tms-trajeto-cab"><strong>LH-SPO-POA</strong><span class="tms-pilula tms-ok">Concluído</span></div>
+        <div class="tms-linha-rota">
+          <div class="tms-ponto"><span class="tms-bola"></span><b>SPO</b><small>saída 20:00</small></div>
+          <div class="tms-ponto tms-meio"><span class="tms-bola"></span><b>CWB</b><small>03:00 – 04:00 · +1 dia</small></div>
+          <div class="tms-ponto"><span class="tms-bola"></span><b>POA</b><small>chegada 16:00 · +1 dia</small></div>
+        </div>
+        <div class="tms-trajeto-rodape"><span>1.120 km</span><span>tolerância de pontualidade 15 min</span><span>tarifa fixa + pedágio</span></div>
+      </aside>
+    </section>
+
+    <section class="tms-numeros" aria-label="O projeto em números">
+      <div><b>16</b><span>indicadores com SQL de referência e reconciliação de diferença zero</span></div>
+      <div><b>255</b><span>testes automatizados, de regra de negócio a tela no navegador</span></div>
+      <div><b>35</b><span>decisões de arquitetura registradas (ADR)</span></div>
+      <div><b>5</b><span>perfis de acesso por módulo, checados no servidor</span></div>
+      <div><b>13</b><span>tipos de cadastro e operação na importação em massa</span></div>
+    </section>
+
+    <section class="tms-secao tms-dupla">
+      <div>
+        <span class="kicker">O problema</span>
+        <h2>A operação vivia em planilhas</h2>
+        <ul class="tms-problemas">
+          <li>Coletas, viagens e tarifas em arquivos separados, sem histórico de quem mudou o quê.</li>
+          <li>Sem visão de pontualidade, de aderência à malha planejada nem de custo por viagem.</li>
+          <li>Erros de digitação e registros duplicados aparecem só no fechamento do mês.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="kicker">A solução</span>
+        <h2>Um TMS enxuto, do planejamento ao custo</h2>
+        <p class="tms-intro">Cada módulo corresponde a uma área da empresa, e cada perfil grava só no seu módulo.</p>
+        <div class="tms-modulos">
+          <div><h3>Transporte</h3><p>Coletas e line-haul com eventos reais, status e log de cada mudança.</p></div>
+          <div><h3>Planejamento Estratégico</h3><p>Malha de rotas com pontos, horários, frequência e contratos.</p></div>
+          <div><h3>Negociações de Fretes</h3><p>Tarifa fixa, por km ou por faixas de peso e volume, mais adicionais.</p></div>
+          <div><h3>Indicadores e Análise</h3><p>Dashboard com filtros, gráficos e relatórios exportáveis para Excel.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tms-secao" id="demo">
+      <div class="tms-demo-cab">
+        <div>
+          <span class="kicker">Demonstração interativa</span>
+          <h2>Teste o sistema</h2>
+          <p class="tms-intro">Uma versão do TMS que roda no seu navegador, com 90 dias de dados fictícios na rede da Aurora Log. Inclua um line-haul ou importe uma planilha e veja o dashboard mudar. Pessoas e veículos aparecem só por código.</p>
+        </div>
+        <div class="tms-perfil">
+          <label for="tms-perfil">Entrar como</label>
+          <select id="tms-perfil">
+            <option value="adm">Administração</option>
+            <option value="transporte">Transporte</option>
+            <option value="consulta">Consulta</option>
+          </select>
+        </div>
+      </div>
+      <div class="tms-app">
+        <nav aria-label="Telas da demonstração" id="tms-menu">
+          <div class="tms-marca"><span class="tms-simbolo">T</span>TMS Mark Solution</div>
+          <div class="tms-grupo">Indicadores</div>
+          <button type="button" data-tela="dashboard">Dashboard</button>
+          <div class="tms-grupo">Transporte</div>
+          <button type="button" data-tela="coletas">Consulta de coletas</button>
+          <button type="button" data-tela="linehaul">Consulta de line-haul</button>
+          <button type="button" data-tela="novo">Inclusão de line-haul <span class="tms-cadeado" data-acao="incluir"></span></button>
+          <div class="tms-grupo">Administração</div>
+          <button type="button" data-tela="importacao">Importação em massa <span class="tms-cadeado" data-acao="importar"></span></button>
+        </nav>
+        <div class="tms-tela" id="tms-tela" aria-live="polite"><p class="carregando">Carregando a demonstração…</p></div>
+      </div>
+    </section>
+
+    <section class="tms-secao" id="construcao">
+      <span class="kicker">Como foi construído</span>
+      <h2>Regras explícitas, camadas separadas, números conferidos</h2>
+      <p class="tms-intro">O sistema roda sobre PostgreSQL e foi pensado para crescer para a rede da empresa. Cada regra de negócio tem um identificador, e cada mudança de regra virou uma decisão registrada antes de virar código. O código fica em repositório privado; esta página é uma demonstração independente.</p>
+      <div class="tms-camadas" aria-label="Camadas da aplicação, da tela ao banco">
+        <div><b>Telas</b><code>src/</code><p>HTML e JavaScript sem framework, temas claro e escuro, responsivo.</p></div>
+        <div><b>API</b><code>api/</code><p>FastAPI e Pydantic: formato e permissão, sem regra de negócio.</p></div>
+        <div><b>Serviços</b><code>servicos/</code><p>Orquestram a transação: tudo grava junto ou nada grava.</p></div>
+        <div><b>Domínio</b><code>dominio/</code><p>Regras puras, testáveis sem banco, rede ou relógio.</p></div>
+        <div><b>Repositórios</b><code>sql/</code><p>Um arquivo SQL por consulta, sempre com parâmetros nomeados.</p></div>
+      </div>
+      <div class="tms-praticas">
+        <div><b>Indicador com prova</b><p>Cada indicador tem um SQL de referência; um script compara a API com ele e só aceita diferença zero.</p></div>
+        <div><b>Teste cita a regra</b><p>Os testes de negócio levam o ID da regra (R-COL, R-LH, R-TAR…), então dá para rastrear cada comportamento.</p></div>
+        <div><b>LGPD desde o início</b><p>CPF mascarado nas listas, nada de nome ou CPF em logs, dados de teste sempre sintéticos.</p></div>
+        <div><b>Tudo ou nada na importação</b><p>Uma planilha com qualquer erro não grava nada, e a tela aponta aba, linha e motivo.</p></div>
+        <div><b>Segurança</b><p>Senhas com Argon2id, sessão em cookie protegido, proteção CSRF e perfil checado no servidor.</p></div>
+        <div><b>Gráficos acessíveis</b><p>Paleta validada para daltonismo nos dois temas, tooltip e tabela em cada gráfico.</p></div>
+      </div>
+      <div class="tms-stack" aria-label="Tecnologias">
+        <span>Python 3</span><span>FastAPI</span><span>Pydantic</span><span>PostgreSQL</span><span>psycopg 3</span><span>Argon2id</span>
+        <span>openpyxl</span><span>HTML · CSS · JavaScript</span><span>pytest</span><span>Playwright</span><span>ruff</span>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape" id="rodape"></footer>
+</body>
+</html>

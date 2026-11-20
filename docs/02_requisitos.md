@@ -20,7 +20,7 @@
 ## Requisitos não funcionais
 | ID | Requisito | Critério de aceite |
 |---|---|---|
-| RNF01 | Sem erros | 0 erros no console do navegador nas 7 páginas |
+| RNF01 | Sem erros | 0 erros no console do navegador nas 8 páginas (inicial, 6 BIs e TMS, ADR-019) |
 | RNF02 | Desempenho | Cada página carrega e mostra os KPIs em até 3 segundos em conexão banda larga; cada filtro responde em até 1 segundo |
 | RNF03 | Peso | Soma dos JSON de `src/dados/` de até 15 MB; nenhum arquivo acima de 5 MB |
 | RNF04 | Responsividade | Layout utilizável de 360 px a 1920 px de largura, sem rolagem horizontal da página |

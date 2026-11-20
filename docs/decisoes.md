@@ -105,6 +105,13 @@
 - **Alternativas:** incluir o trabalhista (não se liga à operação dos outros BIs); guardar provisão por mês (mais volume sem ganho para o portfólio).
 - **Consequências:** 7 páginas e 30 KPIs; o K24 recebeu do autor a meta de 75% do nível atual: ≤ 13,0 processos por 10 mil remessas, tolerância amarela de 2,0 (P06 resolvida).
 
+### ADR-019 — Página do sistema TMS Mark Solution
+- **Data:** 20/11/2026, decisão do autor.
+- **Contexto:** o autor construiu um TMS completo (FastAPI, PostgreSQL, 255 testes) em repositório privado e quer mostrá-lo no mesmo portfólio, de forma testável por recrutadores.
+- **Decisão:** nova página `paginas/tms_mark_solution.html`, fora da série de BIs (não usa `kpis.js` nem ECharts): case do sistema e uma demonstração que roda no navegador, com dados gerados por semente fixa sobre a rede da Aurora Log (CDs de `dim_unidades`, clientes de `dim_clientes`) e "hoje" igual à `data_referencia` do config. Pessoas e veículos só por código (MT0001, VE001), transportadoras por código (FN01), sem nomes nem documentos. Gráficos em SVG com os tokens `--serie-*` do site; formatação pelas funções de `formato.js`. Mapa do site ganha `PROJETOS`; o topo lista o TMS depois dos BIs e a página inicial mostra o cartão "Sistema completo".
+- **Alternativas:** página externa (artifact) com link no README; incluir o TMS como BI 7 (não é um BI e não tem KPIs da Aurora Log).
+- **Consequências:** 8 páginas; a publicação da página do TMS segue a pendência P02 (o sistema também foi inspirado num app interno).
+
 ## Pendências
 | ID | Pendência | Bloqueia a Fase 1? |
 |---|---|---|

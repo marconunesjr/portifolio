@@ -9,7 +9,7 @@
 const { somar_dias } = Aurora.calendario;
 const { data, data_curta, diferenca, html } = Aurora.formato;
 const { semaforo, variacao } = Aurora.kpis;
-const { PAGINAS } = Aurora.sitio;
+const { PAGINAS, PROJETOS } = Aurora.sitio;
 
 const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true">
   <defs><linearGradient id="aurora-g" x1="0" y1="0" x2="1" y2="1">
@@ -31,7 +31,7 @@ const ICONE_LUA = '<svg class="lua" viewBox="0 0 24 24" fill="none" stroke="curr
 function montar_topo(el, { atual, prefixo_paginas, prefixo_inicio }) {
   const itens = [
     `<li><a href="${prefixo_inicio}index.html"${atual === 'inicio' ? ' aria-current="page"' : ''}>Início</a></li>`,
-    ...PAGINAS.map((p) => `<li><a href="${prefixo_paginas}${p.arquivo}"${p.id === atual ? ' aria-current="page"' : ''}>${html(p.curto)}</a></li>`),
+    ...[...PAGINAS, ...PROJETOS].map((p) => `<li><a href="${prefixo_paginas}${p.arquivo}"${p.id === atual ? ' aria-current="page"' : ''}>${html(p.curto)}</a></li>`),
   ];
   el.innerHTML = `<div class="topo-linha">
     <a class="marca" href="${prefixo_inicio}index.html">${LOGO}<span><span class="marca-nome">Aurora Log</span><span class="marca-sub">Portfólio de BIs de logística</span></span></a>
