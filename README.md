@@ -25,7 +25,7 @@ Cada BI tem filtros de período, unidade, UF/regional e cliente; o KPI principal
 | Teste técnico em Power BI (`paginas/caso_teste_tecnico_powerbi.html`) | Quanto vendemos, quando, o que gira e o que vai vencer? | Versão web do BI feito para um teste técnico (Analista de Processos – Power BI): 6 visões (visão geral, produtos, sazonalidade, operação e validade, clientes, qualidade dos dados), tratamento auditado das bases e racional de construção. Informações fictícias — objeto de teste técnico (ADR-020). |
 
 ## Situação
-v0.3.0: 8 páginas (inicial + 6 BIs + TMS Mark Solution) e 30 KPIs, publicadas em https://marconunesjr.github.io/portifolio/. A página do TMS entrou nesta versão (ADR-019).
+v0.4.0: 9 páginas (inicial + 6 BIs + TMS Mark Solution + caso do teste técnico em Power BI) e 30 KPIs. A v0.3.0 está publicada em https://marconunesjr.github.io/portifolio/; o caso do teste técnico (ADR-020) entra no ar depois da pendência P07.
 
 ## Requisitos
 - Python 3.12 ou mais novo
@@ -48,8 +48,8 @@ Para ver o site, basta abrir `dist/index.html` (ou `src/index.html`) com duplo c
 
 ## Como testar
 ```
-python -m pytest                  # calendário, qualidade dos dados, reprodutibilidade, anonimização e fumaça das 8 páginas
-node --test tests/                # um teste por KPI, com casos de borda
+python -m pytest                  # calendário, qualidade dos dados, reprodutibilidade, anonimização e fumaça das 9 páginas
+npm test                          # um teste por KPI, com casos de borda
 ruff check .                      # qualidade do código Python
 ```
 As páginas de BI carregam o ECharts 5.6.0 do CDN jsDelivr (com verificação de integridade), então o site e o teste de fumaça precisam de internet. O teste de anonimização lê `referencias/termos_proibidos.txt`, que fica fora do Git; sem o arquivo ele é pulado. Depois de mudar qualquer arquivo de `src/`, rode `python scripts/montar_dist.py` antes de fazer commit: o workflow confere que `dist/` é cópia fiel de `src/`.

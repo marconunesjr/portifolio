@@ -28,7 +28,7 @@ Prazos: [A DEFINIR] (ver pendência P01 em `docs/decisoes.md`).
 2. As 6 páginas abrem de `dist/index.html` sem erro no console (RNF01).
 3. Os 23 KPIs conferem com docs/07 e cada um tem teste com resultado conhecido (RF02 a RF06).
 4. Os 4 filtros recalculam KPIs e gráficos em cada BI (RF07).
-5. `python -m pytest`, `node --test tests/` e `ruff check .` passam (RNF09).
+5. `python -m pytest`, `npm test` e `ruff check .` passam (RNF09).
 6. Nenhum termo proibido em arquivo versionado (RF10).
 7. Layout sem rolagem horizontal de 360 px a 1920 px (RNF04).
 8. CHANGELOG com a v0.1.0 e resultados registrados em docs/08.

@@ -5,7 +5,7 @@
   "description": "Portfólio de BIs de logística da empresa fictícia Aurora Log (dados fictícios)",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test tests/kpis.test.js tests/calendario_filtros.test.js"
   },
   "engines": {
     "node": ">=20"

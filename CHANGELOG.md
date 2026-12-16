@@ -8,6 +8,12 @@ Formato baseado em versionamento semântico.
 - `CASOS` no mapa do site, item no topo e seção na página inicial.
 - `tests/test_fumaca_caso_tt.py`.
 
+### Corrigido
+- `npm test` e o workflow do GitHub Pages passam a listar os arquivos de teste do Node: a partir do Node 22, `node --test tests/` não aceita a pasta como argumento e falhava.
+
+### Alterado
+- README: situação atualizada para a v0.4.0.
+
 ## [0.3.0] — 20/11/2026
 ### Adicionado
 - Página do sistema **TMS Mark Solution** (`paginas/tms_mark_solution.html`): case com problema, solução, números e arquitetura, e uma demonstração interativa sobre a rede da Aurora Log (dashboard com filtros, 8 indicadores e 3 gráficos; consultas de coletas e line-haul; inclusão de line-haul com as regras do sistema; importação em massa tudo ou nada; perfis de acesso). Script clássico `js/paginas/tms.js` e estilo próprio `css/tms.css`, só com os tokens do site.
