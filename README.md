@@ -19,6 +19,11 @@ Site estático com seis BIs operacionais de logística da **Aurora Log**, uma tr
 
 Cada BI tem filtros de período, unidade, UF/regional e cliente; o KPI principal mostra meta, comparação com o período anterior e semáforo. Fórmulas em `docs/07_metricas_e_regras.md`.
 
+## Caso
+| Projeto | Pergunta que responde | O que mostra |
+|---|---|---|
+| Teste técnico em Power BI (`paginas/caso_teste_tecnico_powerbi.html`) | Quanto vendemos, quando, o que gira e o que vai vencer? | Versão web do BI feito para um teste técnico (Analista de Processos – Power BI): 6 visões (visão geral, produtos, sazonalidade, operação e validade, clientes, qualidade dos dados), tratamento auditado das bases e racional de construção. Informações fictícias — objeto de teste técnico (ADR-020). |
+
 ## Situação
 v0.3.0: 8 páginas (inicial + 6 BIs + TMS Mark Solution) e 30 KPIs, publicadas em https://marconunesjr.github.io/portifolio/. A página do TMS entrou nesta versão (ADR-019).
 

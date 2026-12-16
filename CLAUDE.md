@@ -1,10 +1,10 @@
 # CLAUDE.md — Portfólio de BIs de Logística
 
 ## Projeto
-Site de portfólio com página inicial, 6 BIs interativos de logística da empresa fictícia Aurora Log e a página do sistema TMS Mark Solution (ADR-019). Área Operacional, tipo BI_HTML, criticidade baixa. Dados 100% sintéticos.
+Site de portfólio com página inicial, 6 BIs interativos de logística da empresa fictícia Aurora Log, a página do sistema TMS Mark Solution (ADR-019) e o caso do teste técnico em Power BI (ADR-020, dados próprios do teste, fictícios). Área Operacional, tipo BI_HTML, criticidade baixa. Dados 100% sintéticos.
 
 ## Meta
-Entregar 8 páginas (inicial + 6 BIs + TMS) sem erro no console, com 30 KPIs (K01 a K30), filtros de período, unidade, UF/regional e cliente, publicadas no GitHub Pages.
+Entregar 9 páginas (inicial + 6 BIs + TMS + caso do teste técnico) sem erro no console, com 30 KPIs (K01 a K30), filtros de período, unidade, UF/regional e cliente, publicadas no GitHub Pages.
 
 ## Fonte da verdade
 - `docs/07_metricas_e_regras.md`: fórmulas, metas, calendário. Não alterar por conta própria; divergência vai para `docs/decisoes.md`.

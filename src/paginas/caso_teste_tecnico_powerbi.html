@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caso: Teste técnico em Power BI · Vendas e validade</title>
+  <meta name="description" content="Versão web do BI em Power BI feito para um teste técnico (Analista de Processos – Power BI): vendas, sazonalidade, giro e validade de uma startup de produtos próximos ao vencimento. Informações fictícias — objeto de teste técnico.">
+  <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <link rel="stylesheet" href="../css/caso_tt.css">
+  <script>try { var t = localStorage.getItem('aurora-tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" integrity="sha384-pPi0zxBAoDu6+JXW/C68UZLvBUUtU+7zonhif43rqj7pxsGyqyqzcian2Rj37Rss" crossorigin="anonymous" defer></script>
+  <script src="../js/calendario.js" defer></script>
+  <script src="../js/formato.js" defer></script>
+  <script src="../js/kpis.js" defer></script>
+  <script src="../js/dados.js" defer></script>
+  <script src="../js/sitio.js" defer></script>
+  <script src="../js/tema.js" defer></script>
+  <script src="../js/componentes.js" defer></script>
+  <script src="../dados/caso_tt.js" defer></script>
+  <script src="../js/paginas/caso_tt.js" defer></script>
+</head>
+<body>
+  <header class="topo" id="topo"></header>
+  <main class="conteudo tt">
+    <section class="tt-hero">
+      <div>
+        <span class="tt-kicker">Caso · Teste técnico · Power BI</span>
+        <h1>Vendas e validade de uma startup de <span>produtos próximos ao vencimento</span></h1>
+        <p class="pergunta">Quanto vendemos, quando, o que gira e o que vai vencer?</p>
+        <p class="tt-lead">Painel criado para um teste técnico de Analista de Processos (Power BI) em um operador logístico. O desafio: transformar duas bases desorganizadas de notas fiscais (recebimento e expedição) em um painel de decisão para uma startup que vende produtos próximos ao vencimento. Esta página é a versão web do Power BI entregue, com os mesmos números, as mesmas 6 visões e o registro de como os dados foram tratados.</p>
+        <div class="tt-meta">
+          <span class="tt-aviso">Informações fictícias — objeto de teste técnico</span>
+          <span class="tt-pilula">Dados de <strong data-tt-inicio>16/05/2024</strong> a <strong data-tt-fim>03/02/2025</strong></span>
+          <span class="tt-pilula">Referência: <strong data-tt-referencia>03/02/2025</strong></span>
+        </div>
+        <div class="tt-acoes">
+          <a class="tt-btn tt-principal" href="#painel">Explorar o painel</a>
+          <a class="tt-btn" href="#construcao">Ver como foi construído</a>
+        </div>
+      </div>
+      <aside class="tt-resumo" aria-label="Resumo do caso">
+        <h2>Do desafio ao painel</h2>
+        <dl id="tt-resumo"></dl>
+      </aside>
+    </section>
+
+    <section id="painel" aria-label="Painel">
+      <form class="tt-filtros" id="tt-filtros" aria-label="Filtros" onsubmit="return false"></form>
+      <p id="carregando" class="carregando">Carregando dados…</p>
+      <div class="tt-abas" role="tablist" aria-label="Visões do painel" id="tt-abas"></div>
+      <div id="tt-conteudo"></div>
+    </section>
+
+    <section class="tt-secao" id="construcao" aria-labelledby="titulo-construcao">
+      <span class="tt-kicker">Racional</span>
+      <h2 id="titulo-construcao">Como foi construído</h2>
+      <p>O painel só faz sentido se os números forem confiáveis. Por isso o trabalho começou pelo diagnóstico das bases e terminou com a conferência de cada indicador contra um cálculo independente.</p>
+      <ol class="tt-passos">
+        <li><strong>Diagnóstico antes do painel</strong>Perfil das duas bases e caça às "pegadinhas": preços sem a vírgula decimal (até 2,6 trilhões), validade 01/01/2050 usada como "não perecível", entrada lançada em unidades em vez de caixas, NF duplicada, paletes registrados como venda, grafias diferentes do mesmo fornecedor e números de NF que se repetem entre clientes.</li>
+        <li><strong>Bases intocadas</strong>O desafio proibia editar as abas originais. Nenhuma célula foi alterada: a integridade do arquivo é conferida pelo hash SHA-256 antes e depois de cada leitura.</li>
+        <li><strong>Base tratada auditável</strong>Um script Python gera uma base derivada com as mesmas linhas, as colunas originais intactas e as tratadas ao lado. Nada é apagado (exclusões viram marcações) e cada correção fica num log: linha de origem, valor original → tratado, regra e confiança.</li>
+        <li><strong>Correções com evidência</strong>Os 160 preços sem vírgula foram recuperados por votação de referências (mesmo SKU, mesma embalagem e fornecedor, preço por kg). O método foi validado corrompendo de propósito 513 preços corretos: <span data-tt-backtest>95,1%</span> de acerto.</li>
+        <li><strong>Modelo e indicadores</strong>Modelo estrela no Power BI (fatos de vendas e recebimento; dimensões de produto, cliente, fornecedor, local e calendário), 131 medidas DAX e saldo por lote pelo critério FEFO. Cada KPI foi recalculado em Python e conferido com tolerância zero; 79 testes automatizados.</li>
+        <li><strong>Desenho para decisão</strong>Cada visão responde a uma pergunta de negócio, do indicador principal ao detalhe. No Power BI: 6 páginas de 1.600 × 720 px, navegação por botões, filtros sincronizados e uma página de qualidade dos dados para rastrear qualquer número.</li>
+      </ol>
+      <div class="tt-paineis">
+        <article class="tt-p inteiro">
+          <h3>Onde está cada resposta do desafio</h3>
+          <p class="sub">Os 6 pontos mínimos pedidos e a visão que responde a cada um.</p>
+          <div class="tt-tabela" id="tt-mapa"></div>
+        </article>
+      </div>
+      <h3 class="tt-stack-titulo">Tecnologia</h3>
+      <ul class="tt-stack">
+        <li>Power BI (projeto .pbip: TMDL + PBIR, versionado em Git)</li>
+        <li>DAX · 131 medidas</li>
+        <li>Power Query (M)</li>
+        <li>Python · pandas (tratamento, log e referência dos KPIs)</li>
+        <li>pytest · 79 testes</li>
+        <li>Versão web: HTML, CSS e JavaScript puros + Apache ECharts</li>
+      </ul>
+    </section>
+
+    <details class="nota">
+      <summary>Nota metodológica e premissas</summary>
+      <dl>
+        <dt>Unidades vendidas e vendas</dt>
+        <dd>Soma da quantidade das NFs de expedição (sem paletes). Uma venda é NF + série + cliente + data/hora, porque o número da NF se repete entre clientes.</dd>
+        <dt>Valor vendido estimado</dt>
+        <dd>Não há preço de venda nas bases: quantidade × custo médio ponderado de entrada do produto. A cobertura mostra quanto das unidades tem custo conhecido.</dd>
+        <dt>Sazonalidade</dt>
+        <dd>Índice do mês = unidades do mês ÷ média dos meses completos (jun/24 a jan/25). Índice do dia da semana = média diária daquele dia ÷ média diária geral. Média móvel de 4 semanas ISO.</dd>
+        <dt>Curva ABC</dt>
+        <dd>Produtos ordenados por unidades: A até 80% acumulado, B até 95%, C acima.</dd>
+        <dt>Vida útil e saldo em risco</dt>
+        <dd>Vida útil = validade − data de recebimento. Saldo teórico por lote pelo critério FEFO (primeiro que vence, primeiro que sai), sem estoque inicial; risco = saldo de lotes que vencem em até 30, 60 ou 90 dias da data de referência (foto, não muda com o período).</dd>
+        <dt>Limitação importante: códigos diferentes entre entrada e saída</dt>
+        <dd>A expedição usa códigos internos e o recebimento usa outra codificação para o mesmo produto (ex.: "ALHO TOSTADO KITANO 12X90G" na entrada e um código interno para "ALHO TOSTADO KITANO 90G" na saída). Só <span data-tt-comuns>351</span> códigos aparecem nas duas bases, por isso giro, sell-through e saldo por lote são direcionais. Unificar o cadastro é a primeira recomendação.</dd>
+      </dl>
+    </details>
+  </main>
+  <footer class="rodape" id="rodape"></footer>
+</body>
+</html>

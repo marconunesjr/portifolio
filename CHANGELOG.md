@@ -2,6 +2,12 @@
 
 Formato baseado em versionamento semântico.
 
+## [0.4.0] — 16/12/2026
+### Adicionado
+- Caso "Teste técnico em Power BI" (`paginas/caso_teste_tecnico_powerbi.html`, ADR-020): versão web das 6 páginas do Power BI, com filtros de período, categoria e UF, KPIs conferidos com a referência do projeto de origem e o racional de construção. Aviso "Informações fictícias — objeto de teste técnico".
+- `CASOS` no mapa do site, item no topo e seção na página inicial.
+- `tests/test_fumaca_caso_tt.py`.
+
 ## [0.3.0] — 20/11/2026
 ### Adicionado
 - Página do sistema **TMS Mark Solution** (`paginas/tms_mark_solution.html`): case com problema, solução, números e arquitetura, e uma demonstração interativa sobre a rede da Aurora Log (dashboard com filtros, 8 indicadores e 3 gráficos; consultas de coletas e line-haul; inclusão de line-haul com as regras do sistema; importação em massa tudo ou nada; perfis de acesso). Script clássico `js/paginas/tms.js` e estilo próprio `css/tms.css`, só com os tokens do site.

@@ -46,5 +46,16 @@ const PROJETOS = [
   },
 ];
 
-Aurora.sitio = { PAGINAS, PROJETOS };
+// Casos: trabalhos fora da Aurora Log, com dados próprios (ADR-020). Informações fictícias.
+const CASOS = [
+  {
+    id: 'caso_tt', arquivo: 'caso_teste_tecnico_powerbi.html', titulo: 'Teste técnico: vendas e validade em Power BI',
+    curto: 'Teste técnico',
+    pergunta: 'Quanto vendemos, quando, o que gira e o que vai vencer?',
+    resumo: 'BI em Power BI feito para um teste técnico (Analista de Processos): 6 visões para uma startup de produtos próximos ao vencimento, com bases sujas tratadas e auditadas. Versão web com os mesmos números.',
+    destaques: 'Power BI · DAX · Python · 4.690 correções rastreadas · informações fictícias',
+  },
+];
+
+Aurora.sitio = { PAGINAS, PROJETOS, CASOS };
 })(globalThis.Aurora = globalThis.Aurora || {});

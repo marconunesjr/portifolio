@@ -30,6 +30,15 @@ document.getElementById('projetos').innerHTML = PROJETOS.map((p) => `
     <span class="abrir">Testar a demonstração →</span>
   </a>`).join('');
 
+document.getElementById('casos').innerHTML = (Aurora.sitio.CASOS || []).map((p) => `
+  <a class="cartao-bi cartao-sistema" href="paginas/${p.arquivo}">
+    <span class="numero" aria-hidden="true">${html(p.curto)}</span>
+    <h2>${html(p.titulo)}</h2>
+    <p>${html(p.resumo)}</p>
+    <span class="kpis-lista">${html(p.destaques)}</span>
+    <span class="abrir">Ver o caso →</span>
+  </a>`).join('');
+
 carregar_config('dados').then((config) => {
   for (const el of document.querySelectorAll('[data-referencia]')) el.textContent = data(config.data_referencia);
   for (const el of document.querySelectorAll('[data-inicio]')) el.textContent = data(config.data_inicio);

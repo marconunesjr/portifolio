@@ -112,6 +112,13 @@
 - **Alternativas:** página externa (artifact) com link no README; incluir o TMS como BI 7 (não é um BI e não tem KPIs da Aurora Log).
 - **Consequências:** 8 páginas; a publicação da página do TMS segue a pendência P02 (o sistema também foi inspirado num app interno).
 
+### ADR-020 — Caso "Teste técnico em Power BI"
+- **Data:** 16/12/2026, decisão do autor.
+- **Contexto:** o autor fez um BI em Power BI para um teste técnico (vaga de Analista de Processos – Power BI) e quer mostrá-lo no portfólio. Os dados são do teste (startup fictícia de produtos próximos ao vencimento), não da Aurora Log.
+- **Decisão:** nova página `paginas/caso_teste_tecnico_powerbi.html`, fora da série de BIs (não usa `kpis.js`): case + versão web das 6 páginas do Power BI, com KPIs recalculados no navegador a partir da base tratada do projeto de origem (`dados/caso_tt.js`, gerado por `exportar_portfolio.py` daquele projeto). O mapa do site ganha `CASOS`; o topo lista o caso depois do TMS e a página inicial mostra a seção "Teste técnico em Power BI". Aviso fixo "Informações fictícias — objeto de teste técnico" no topo da página e no rodapé (também no Power BI original). O nome da empresa do teste não aparece (regra de anonimização); clientes e fornecedores seguem por código. As descrições de produtos são as da base do teste, com 3 ajustes de texto em 6 delas para passar na checagem de anonimização (uma marca de terceiros retirada e 2 palavras que continham um termo da lista; regra `AJUSTES_DESCRICAO` em `exportar_portfolio.py`). Pelo mesmo motivo, a página formata números com uma função própria, sem `Intl.NumberFormat` (mesmo resultado, conferido em 1,2 milhão de valores).
+- **Alternativas:** publicar o .pbix (traz identidade visual e nome da empresa do teste); página externa.
+- **Consequências:** 9 páginas; publicação sujeita à pendência P07.
+
 ## Pendências
 | ID | Pendência | Bloqueia a Fase 1? |
 |---|---|---|
@@ -121,6 +128,7 @@
 | P04 | Conferir manualmente que os nomes fictícios de clientes de `config/config.yaml` não coincidem com marcas conhecidas (docs/08). Busca na web feita em 09/11/2026 (resultado abaixo). Por decisão do autor, CL04 e CL06 foram renomeados; resta a conferência final do autor antes de publicar | Não bloqueia o código; bloqueia a publicação |
 | P05 | ~~Falso positivo de anonimização no ECharts local~~ — resolvida em 09/11/2026: ECharts por CDN (ADR-016) | Não |
 | P06 | ~~Meta da litigiosidade (K24)~~ — resolvida em 09/11/2026: ≤ 13,0 processos por 10 mil remessas, 75% do nível de 17,4 (decisão do autor) | Não |
+| P07 | Confirmar que a empresa do teste técnico não se opõe à publicação do caso (dados e enunciado do teste) | Não bloqueia o código; bloqueia a publicação do caso |
 
 ### Resultado da busca da P04 (09/11/2026)
 Busca na web por cada nome entre aspas. Nenhum dos 15 nomes aparece como empresa com o nome exato. As marcas reais semelhantes não são citadas aqui, para não entrarem no repositório.
